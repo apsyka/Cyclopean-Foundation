@@ -1,0 +1,9 @@
+/* Fonts specific to the guide. Paths relative to this file. */
+
+
+
+/* Fine pen handwriting for the memories (Polaroids). Reenie Beanie, SIL OFL licence (see guide/OFL-ReenieBeanie.txt). */
+@font-face {
+	font-family: "Reenie Beanie";
+	src: url("../NothingYouCouldDo-Regular.ttf");
+}

@@ -1,0 +1,53 @@
+/* ==========================================================
+   Scenario V "Au-Delà des Terreurs Marines":
+   the voyage map, at the top of page 20.
+   Direction: the investigators' 1876 planisphere, thrown across
+   the open book and annotated in pen.
+   Nothing is painted onto the map: the map itself, the three routes,
+   the crosses, the names and the legend are ten transparent images of
+   the same size, stacked. To hide a layer, remove its line in the page.
+   ========================================================== */
+
+/* ---- The space reserved at the top of the page ---- */
+.voyage-map {
+	position: relative;
+	column-span: all;                                  /* across both columns */
+	height: 166mm;                                     /* "Stop!" starts below it: moves the box up or down */
+}
+
+/* ---- The ship illustration, behind the whole page ---- */
+.voyage-map .ship img {
+	position: absolute;
+	top: -2mm;
+	left: -7mm;
+	width: 190mm;
+	max-width: none;
+	z-index: -1;
+}
+
+/* ---- The layers, all stacked exactly on top of each other ---- */
+.voyage-map .map-layers {
+	position: absolute;
+	top: 30mm;                                         /* moves the whole map up or down */
+	left: -25.3mm;                                     /* shifts the whole map sideways */
+	width: 223.2mm;                                    /* overall size, shadow included */
+	height: 161.2mm;                                   /* width × 0.746: change both together */
+	z-index: 5;                                        /* above the page */
+	transform: rotate(-4.5deg);                        /* the right side tilts up */
+	transform-origin: 50% 50%;
+}
+.voyage-map .map-layers img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+
+/* ---- The "Stop!" box, centred below the map ---- */
+.voyage-stop {
+	column-span: all;
+	width: 83mm;                                       /* the width of one column */
+	margin: 0 auto;
+}

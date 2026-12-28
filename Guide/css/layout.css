@@ -1,11 +1,11 @@
-/* Réglages généraux : césure, titres, ajustements ponctuels */
+/* General settings: hyphenation, headings, one-off adjustments */
 
 li { text-align: justify; }
 .top[src*="king"] { width: 200mm; margin-left: -10mm; }
 body { hyphens: auto; }
 body {
   hyphenate-before: 3;
-  hyphenate-after: 4;    /* au moins 4 lettres après la coupure : plus de « dra. » ou « ble. » seuls */
+  hyphenate-after: 4;    /* at least 4 letters after the break: no more stray "dra." or "ble." */
   hyphenate-lines: 2;
 }
 .quote, .quote *, .right, .right * { hyphens: none; }

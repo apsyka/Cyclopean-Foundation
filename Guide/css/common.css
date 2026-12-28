@@ -1,14 +1,14 @@
 /* ==========================================================
-   Éléments communs du guide (hors interludes)
-   Repris de l'ancienne feuille de styles :
-   - encadrés des placements de lieux (:::placement)
-   - tableau des pions Chaos (<table class="chaos-table">)
-   - liste des difficultés sur 2 colonnes (<ul class="diff">)
-   - page de journal de bord (:::journal)
+   Shared elements of the guide (outside the interludes)
+   Carried over from the old stylesheet:
+   - boxes around the location placements (:::placement)
+   - Chaos token table (<table class="chaos-table">)
+   - difficulty list in 2 columns (<ul class="diff">)
+   - logbook page (:::journal)
    ========================================================== */
 
 .placement {
-  border: 0.5pt solid #6f9393;          /* la teinte de tes titres */
+  border: 0.5pt solid #6f9393;          /* the colour of your headings */
   border-radius: 2mm;
   padding: 3mm 3mm 4mm 3mm;
   margin: 0 0 5mm 0;
@@ -41,7 +41,7 @@
 .resolution_box .content table.chaos-table td:last-child,
 .resolution_box .content table.chaos-table tr:first-child th:last-child { border-right: none; }
 
-/* sous-liste de difficultés sur 2 colonnes, façon FFG */
+/* difficulty sub-list in 2 columns, FFG style */
 ul.diff {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -56,7 +56,7 @@ ul.diff > li { margin-bottom: .3em; }
   margin: 7mm 0 4mm 0;
   padding: 3mm 4mm 3mm 9mm;
   background-color: #f3ead6;
-  /* lignes du cahier : une ligne tous les 5,6 mm, alignées sur le texte */
+  /* notebook lines: one line every 5.6 mm, aligned with the text */
   background-image: linear-gradient(to bottom, transparent 5.3mm, rgba(80,110,130,0.25) 5.3mm, rgba(80,110,130,0.25) 5.6mm);
   background-size: 100% 5.6mm;
   background-position: 0 3mm;
@@ -67,13 +67,13 @@ ul.diff > li { margin-bottom: .3em; }
   text-align: justify;
   break-inside: avoid;
 }
-/* marge rouge */
+/* red margin line */
 .journal::before {
   content: "";
   position: absolute; top: 0; bottom: 0; left: 6mm;
   border-left: 0.4pt solid rgba(170,60,50,0.6);
 }
-/* onglet */
+/* tab */
 .journal::after {
   content: "Journal de bord";
   position: absolute; top: -4.6mm; left: 6mm;
@@ -82,33 +82,33 @@ ul.diff > li { margin-bottom: .3em; }
   font-style: normal; font-size: 0.72em;
   letter-spacing: 0.15em; text-transform: uppercase;
 }
-/* pas d'espace entre paragraphes (sinon le texte décroche des lignes) : un alinéa à la place */
+/* no space between paragraphs (otherwise the text drifts off the lines): an indent instead */
 .journal p { margin: 0; }
 .journal p + p { text-indent: 5mm; }
 .journal em { font-style: normal; }
 
-/* ---- Illustration sur une double page (US Letter) ----
-   Deux blocs à la suite, avec la même image :
+/* ---- Illustration across a double page (US Letter) ----
+   Two consecutive blocks, with the same image:
    <div class="spread_US left"><img src="{./guide/image.png}"></div>
    <div class="spread_US right"><img src="{./guide/image.png}"></div>
-   L'image fait deux pages de large ; la page de droite en montre la seconde moitié. */
+   The image is two pages wide; the right-hand page shows its second half. */
 .spread_US {
 	page: fullpage;
 	column-span: all;
 	position: relative;
 	height: 279.4mm;
-	/* pas d'overflow: hidden : il couperait aussi le fond perdu.
-	   La moitié qui dépasse sort de la feuille, et Prince ne l'imprime pas. */
+	/* no overflow: hidden, it would also cut off the bleed.
+	   The overflowing half falls off the sheet, and Prince does not print it. */
 	break-after: page;
 }
 .spread_US img {
 	position: absolute;
 	top: -3mm;
-	width: 437.8mm;                    /* 2 × 215,9 mm + 2 × 3 mm de fond perdu */
+	width: 437.8mm;                    /* 2 × 215.9 mm + 2 × 3 mm of bleed */
 	height: 285.4mm;
 	max-width: none;
 	object-fit: cover;
 }
-.spread_US.left        { break-before: left; }   /* la moitié gauche tombe sur une page paire */
+.spread_US.left        { break-before: left; }   /* the left half falls on an even page */
 .spread_US.left img    { left: -3mm; }
-.spread_US.right img   { left: -218.9mm; }       /* -(215,9 + 3) */
+.spread_US.right img   { left: -218.9mm; }       /* -(215.9 + 3) */

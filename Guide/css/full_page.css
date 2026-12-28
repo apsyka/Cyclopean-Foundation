@@ -3,13 +3,13 @@
 	column-span: all;
 	position: relative;
 	height: 279mm;
-	overflow: hidden;          /* coupe la moitié qui dépasse */
+	overflow: hidden;          /* cuts off the overflowing half */
 	break-after: page;
 }
 .spread_US img {
 	position: absolute;
 	top: -3mm;
-	width: 437.8mm;            /* 2 × 215.9mm + 2 × 3mm de fond perdu */
+	width: 437.8mm;            /* 2 × 215.9mm + 2 × 3mm of bleed */
 	height: 285.4mm;
 	max-width: none;
 	object-fit: cover;
