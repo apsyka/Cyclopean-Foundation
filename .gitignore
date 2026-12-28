@@ -1,0 +1,5 @@
+# Ignore the specific folder
+Export of Fondations Cyclopéennes/
+
+# Ignore all PDF files anywhere in the repo
+*.pdf
