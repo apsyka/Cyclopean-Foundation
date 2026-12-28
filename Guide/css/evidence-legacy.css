@@ -1,26 +1,26 @@
-/* Ancien système .preuve-* / .polaroid : encore utilisé par le Scénario III.
-   À supprimer quand le Scénario III sera migré vers .piece / .tirage. */
+/* Old .evidence-* / .polaroid system: still used by Scenario III.
+   To be removed once Scenario III has been migrated to .exhibit / .snapshot. */
  
 /* ============================================================
-   HORREUR À ARKHAM
-   ARCHIVES PHOTOGRAPHIQUES — ANNÉES 1920
+   ARKHAM HORROR
+   PHOTOGRAPHIC ARCHIVES — 1920s
 
-   Composition documentaire pour PrinceXML
+   Documentary layout for PrinceXML
 
-   A : tirage panoramique du bateau
-   B : document d'archive, manifeste
-   C : photographie libre du marin
-   D : photographie avec coins d'album
-   E : preuve sans photographie
-   F : deux tirages en éventail
-   G : deux coupures de presse
+   A: panoramic print of the ship
+   B: archive document, manifest
+   C: loose photograph of the sailor
+   D: photograph with album corners
+   E: evidence without a photograph
+   F: two fanned-out prints
+   G: two press clippings
 
-   Aucun correctif CSS précédent nécessaire.
+   No earlier CSS fix required.
    ============================================================ */
 
 
 /* ============================================================
-   1. TYPOGRAPHIE ET PALETTE
+   1. TYPOGRAPHY AND PALETTE
    ============================================================ */
 
 
@@ -37,16 +37,16 @@
 
 
 /* ============================================================
-   2. STRUCTURE DES PREUVES
+   2. EVIDENCE STRUCTURE
    ============================================================ */
 
-.preuve-a,
-.preuve-b,
-.preuve-c,
-.preuve-d,
-.preuve-e,
-.preuve-f,
-.preuve-g {
+.evidence-a,
+.evidence-b,
+.evidence-c,
+.evidence-d,
+.evidence-e,
+.evidence-f,
+.evidence-g {
     position: relative;
 
     margin: 7mm 0 9mm;
@@ -63,56 +63,56 @@
 }
 
 
-/* Paragraphes */
+/* Paragraphs */
 
-.preuve-a p,
-.preuve-b p,
-.preuve-c p,
-.preuve-d p,
-.preuve-e p,
-.preuve-f p,
-.preuve-g p {
+.evidence-a p,
+.evidence-b p,
+.evidence-c p,
+.evidence-d p,
+.evidence-e p,
+.evidence-f p,
+.evidence-g p {
     hyphens: auto;
 }
 
 
-/* Dernier élément */
+/* Last element */
 
-.preuve-a > :last-child,
-.preuve-b > :last-child,
-.preuve-c > :last-child,
-.preuve-d > :last-child,
-.preuve-e > :last-child,
-.preuve-f > :last-child,
-.preuve-g > :last-child {
+.evidence-a > :last-child,
+.evidence-b > :last-child,
+.evidence-c > :last-child,
+.evidence-d > :last-child,
+.evidence-e > :last-child,
+.evidence-f > :last-child,
+.evidence-g > :last-child {
     margin-bottom: 0;
 }
 
 
 /* ============================================================
-   3. TITRES DES PREUVES
+   3. EVIDENCE HEADINGS
    ============================================================ */
 
 /*
-   Les trois premières preuves sont identifiées
-   directement sur leurs photographies.
+   The first three pieces of evidence are identified
+   directly on their photographs.
 
-   Les titres HTML restent dans le document.
+   The HTML headings stay in the document.
 */
 
-.preuve-a > h3,
-.preuve-b > h3,
-.preuve-c > h3 {
+.evidence-a > h3,
+.evidence-b > h3,
+.evidence-c > h3 {
     display: none;
 }
 
 
-/* Preuves sans identification photographique */
+/* Evidence without photographic identification */
 
-.preuve-d > h3,
-.preuve-e > h3,
-.preuve-f > h3,
-.preuve-g > h3 {
+.evidence-d > h3,
+.evidence-e > h3,
+.evidence-f > h3,
+.evidence-g > h3 {
     position: relative;
 
     margin: 0 0 3mm;
@@ -138,16 +138,16 @@
 
 
 /* ============================================================
-   4. RAPPELS — ANNOTATIONS D'ENQUÊTE
+   4. REMINDERS — INVESTIGATION NOTES
    ============================================================ */
 
-.preuve-a > ul,
-.preuve-b > ul,
-.preuve-c > ul,
-.preuve-d > ul,
-.preuve-e > ul,
-.preuve-f > ul,
-.preuve-g > ul {
+.evidence-a > ul,
+.evidence-b > ul,
+.evidence-c > ul,
+.evidence-d > ul,
+.evidence-e > ul,
+.evidence-f > ul,
+.evidence-g > ul {
     margin: 4mm 0 0;
 
     padding: 2.5mm 0 1mm 4mm;
@@ -166,15 +166,15 @@
 }
 
 
-/* Double filet d'imprimerie */
+/* Printer's double rule */
 
-.preuve-a > ul::before,
-.preuve-b > ul::before,
-.preuve-c > ul::before,
-.preuve-d > ul::before,
-.preuve-e > ul::before,
-.preuve-f > ul::before,
-.preuve-g > ul::before {
+.evidence-a > ul::before,
+.evidence-b > ul::before,
+.evidence-c > ul::before,
+.evidence-d > ul::before,
+.evidence-e > ul::before,
+.evidence-f > ul::before,
+.evidence-g > ul::before {
     content: "";
 
     display: block;
@@ -188,21 +188,21 @@
 }
 
 
-/* Listes */
+/* Lists */
 
-.preuve-a li,
-.preuve-b li,
-.preuve-c li,
-.preuve-d li,
-.preuve-e li,
-.preuve-f li,
-.preuve-g li {
+.evidence-a li,
+.evidence-b li,
+.evidence-c li,
+.evidence-d li,
+.evidence-e li,
+.evidence-f li,
+.evidence-g li {
     text-align: left;
 }
 
 
 /* ============================================================
-   5. TIRAGE PHOTOGRAPHIQUE — BASE
+   5. PHOTOGRAPHIC PRINT — BASE
    ============================================================ */
 
 .polaroid {
@@ -245,7 +245,7 @@
 
 
 /* ============================================================
-   6. IMAGE ARGENTIQUE
+   6. SILVER-PRINT IMAGE
    ============================================================ */
 
 .polaroid img {
@@ -266,15 +266,15 @@
 
 
 /*
-   Pas de filtre CSS obligatoire.
+   No CSS filter required.
 
-   Les photographies fournies sont déjà monochromes.
-   On conserve leurs détails et leur contraste original.
+   The supplied photographs are already monochrome.
+   Their original detail and contrast are preserved.
 */
 
 
 /* ============================================================
-   7. LÉGENDES MANUSCRITES
+   7. HANDWRITTEN CAPTIONS
    ============================================================ */
 
 .polaroid > span {
@@ -297,14 +297,14 @@
 }
 
 
-/* Compatibilité avec les légendes structurées */
+/* Compatibility with structured captions */
 
 .photo-caption {
     padding: 1.2mm .4mm 1.6mm;
     text-align: center;
 }
 
-.photo-caption .piece-name {
+.photo-caption .exhibit-name {
     display: block;
 
     font-family: "modernline", cursive;
@@ -314,25 +314,25 @@
     color: #38342f;
 }
 
-.photo-caption .piece-number {
+.photo-caption .exhibit-number {
     display: none;
 }
 
 
 /* ============================================================
-   8. IDENTIFICATION PHOTOGRAPHIQUE
+   8. PHOTOGRAPHIC IDENTIFICATION
    ============================================================ */
 
 /*
-   Les références sont imprimées sur le tirage.
+   The references are printed on the photograph.
 
-   Typographie administrative des années 1920.
-   Encre gris-noir, sans couleur moderne.
+   1920s administrative typography.
+   Grey-black ink, no modern colour.
 */
 
-.preuve-a .polaroid::after,
-.preuve-b .polaroid::after,
-.preuve-c .polaroid::after {
+.evidence-a .polaroid::after,
+.evidence-b .polaroid::after,
+.evidence-c .polaroid::after {
     position: absolute;
     z-index: 4;
 
@@ -353,27 +353,27 @@
 }
 
 
-/* Espace réservé à la référence */
+/* Space reserved for the reference */
 
-.preuve-a .polaroid,
-.preuve-b .polaroid,
-.preuve-c .polaroid {
+.evidence-a .polaroid,
+.evidence-b .polaroid,
+.evidence-c .polaroid {
     padding-bottom: 3.3mm;
 }
 
 
 /* ============================================================
-   9. PREUVE I — LE BATEAU
+   9. EVIDENCE I — THE SHIP
    ============================================================ */
 
 /*
-   Tirage panoramique d'expédition.
+   Panoramic expedition print.
 
-   Position à droite du récit.
-   Coins photographiques noirs.
+   Placed to the right of the story.
+   Black photo corners.
 */
 
-.preuve-a .polaroid {
+.evidence-a .polaroid {
     float: right;
 
     width: 40mm;
@@ -384,21 +384,21 @@
     transform: rotate(1deg);
 }
 
-.preuve-a .polaroid img {
+.evidence-a .polaroid img {
     height: 25mm;
 }
 
 
 /* Identification */
 
-.preuve-a .polaroid::after {
+.evidence-a .polaroid::after {
     content: "PREUVE I";
 }
 
 
-/* Coin photographique supérieur gauche */
+/* Top left photo corner */
 
-.preuve-a .polaroid::before {
+.evidence-a .polaroid::before {
     content: "";
 
     position: absolute;
@@ -426,22 +426,22 @@
 
 
 /* ============================================================
-   10. PREUVE II — LE MANIFESTE
+   10. EVIDENCE II — THE MANIFEST
    ============================================================ */
 
 /*
-   Document photographié.
+   Photographed document.
 
-   Présentation plus verticale.
-   Débordement conservé.
+   More vertical presentation.
+   Overflow kept.
 */
 
-.preuve-b {
+.evidence-b {
     padding-bottom: 5mm;
     margin-bottom: 31mm;
 }
 
-.preuve-b .polaroid {
+.evidence-b .polaroid {
     position: absolute;
 
     float: none;
@@ -458,9 +458,9 @@
 }
 
 
-/* Papier plus neutre */
+/* More neutral paper */
 
-.preuve-b .polaroid {
+.evidence-b .polaroid {
     background:
         linear-gradient(
             160deg,
@@ -470,23 +470,23 @@
 }
 
 
-/* Document plus haut */
+/* Taller document */
 
-.preuve-b .polaroid img {
+.evidence-b .polaroid img {
     height: 29mm;
 }
 
 
-/* Référence */
+/* Reference */
 
-.preuve-b .polaroid::after {
+.evidence-b .polaroid::after {
     content: "PREUVE II";
 }
 
 
-/* Marque d'archivage discrète */
+/* Discreet archive mark */
 
-.preuve-b .polaroid::before {
+.evidence-b .polaroid::before {
     content: "";
 
     position: absolute;
@@ -505,18 +505,18 @@
 
 
 /* ============================================================
-   11. PREUVE III — UN MARIN
+   11. EVIDENCE III — A SAILOR
    ============================================================ */
 
 /*
-   Tirage photographique libre.
+   Loose photographic print.
 
-   Aucun scotch.
-   Aucune punaise.
-   Aucun trombone.
+   No tape.
+   No pin.
+   No paper clip.
 */
 
-.preuve-c .polaroid {
+.evidence-c .polaroid {
     float: left;
 
     width: 38mm;
@@ -527,38 +527,38 @@
     transform: rotate(-1deg);
 }
 
-.preuve-c .polaroid img {
+.evidence-c .polaroid img {
     height: 32mm;
 }
 
 
-/* Référence */
+/* Reference */
 
-.preuve-c .polaroid::after {
+.evidence-c .polaroid::after {
     content: "PREUVE III";
 }
 
 
-/* Aucune fixation */
+/* No fastening */
 
-.preuve-c .polaroid::before {
+.evidence-c .polaroid::before {
     content: none;
 }
 
 
-/* Le rappel reste sous le récit */
+/* The reminder stays below the story */
 
-.preuve-c > ul:last-child,
-.preuve-c > p:last-child {
+.evidence-c > ul:last-child,
+.evidence-c > p:last-child {
     clear: both;
 }
 
 
 /* ============================================================
-   12. PREUVE D — COINS D'ALBUM
+   12. EVIDENCE D — ALBUM CORNERS
    ============================================================ */
 
-.preuve-d .polaroid {
+.evidence-d .polaroid {
     float: left;
 
     margin: 1mm 4mm 0 -1mm;
@@ -566,8 +566,8 @@
     transform: rotate(-2deg);
 }
 
-.preuve-d .polaroid::before,
-.preuve-d .polaroid::after {
+.evidence-d .polaroid::before,
+.evidence-d .polaroid::after {
     content: "";
 
     position: absolute;
@@ -585,23 +585,23 @@
         );
 }
 
-.preuve-d .polaroid::before {
+.evidence-d .polaroid::before {
     top: -1mm;
     left: -1mm;
 }
 
-.preuve-d .polaroid::after {
+.evidence-d .polaroid::after {
     bottom: -1mm;
     right: -1mm;
 
     transform: rotate(180deg);
 }
 
-.preuve-d ul {
+.evidence-d ul {
     overflow: hidden;
 }
 
-.preuve-d::after {
+.evidence-d::after {
     content: "";
     display: block;
     clear: both;
@@ -609,24 +609,24 @@
 
 
 /* ============================================================
-   13. PREUVE E — SANS PHOTOGRAPHIE
+   13. EVIDENCE E — WITHOUT A PHOTOGRAPH
    ============================================================ */
 
-.preuve-e {
+.evidence-e {
     padding-top: 3mm;
 }
 
 
 /* ============================================================
-   14. PREUVE F — DEUX TIRAGES
+   14. EVIDENCE F — TWO PRINTS
    ============================================================ */
 
-.preuve-f {
+.evidence-f {
     padding-bottom: 21mm;
     margin-bottom: 24mm;
 }
 
-.preuve-f .polaroid {
+.evidence-f .polaroid {
     position: absolute;
 
     right: -5mm;
@@ -637,7 +637,7 @@
     transform: rotate(4deg);
 }
 
-.preuve-f .polaroid + .polaroid {
+.evidence-f .polaroid + .polaroid {
     right: 26mm;
     bottom: -18mm;
 
@@ -647,9 +647,9 @@
 }
 
 
-/* Petit coin d'album sur le second tirage */
+/* Small album corner on the second print */
 
-.preuve-f .polaroid + .polaroid::before {
+.evidence-f .polaroid + .polaroid::before {
     content: "";
 
     position: absolute;
@@ -672,10 +672,10 @@
 
 
 /* ============================================================
-   15. COUPURES DE JOURNAL
+   15. NEWSPAPER CLIPPINGS
    ============================================================ */
 
-.polaroid.coupure {
+.polaroid.clipping {
     width: 30mm;
     max-width: 30mm;
 
@@ -688,7 +688,7 @@
         .5mm .9mm 1.6mm rgba(20,20,20,.35);
 }
 
-.polaroid.coupure img {
+.polaroid.clipping img {
     display: block;
 
     width: 100%;
@@ -701,22 +701,22 @@
     border: none;
 }
 
-.polaroid.coupure > span,
-.polaroid.coupure .photo-caption {
+.polaroid.clipping > span,
+.polaroid.clipping .photo-caption {
     display: none;
 }
 
 
 /* ============================================================
-   16. PREUVE G — COUPURES EN ÉVENTAIL
+   16. EVIDENCE G — FANNED-OUT CLIPPINGS
    ============================================================ */
 
-.preuve-g {
+.evidence-g {
     padding-bottom: 14mm;
     margin-bottom: 62mm;
 }
 
-.preuve-g .polaroid.coupure {
+.evidence-g .polaroid.clipping {
     position: absolute;
 
     width: 44mm;
@@ -730,7 +730,7 @@
     transform: rotate(4deg);
 }
 
-.preuve-g .polaroid.coupure::before {
+.evidence-g .polaroid.clipping::before {
     content: "";
 
     position: absolute;
@@ -747,7 +747,7 @@
     background: rgba(222,211,180,.65);
 }
 
-.preuve-g .polaroid.coupure + .polaroid.coupure {
+.evidence-g .polaroid.clipping + .polaroid.clipping {
     right: 42mm;
     bottom: -58mm;
 
@@ -756,14 +756,14 @@
     transform: rotate(-4deg);
 }
 
-.preuve-g .polaroid.coupure
-+ .polaroid.coupure::before {
+.evidence-g .polaroid.clipping
++ .polaroid.clipping::before {
     transform: rotate(4deg);
 }
 
 
 /* ============================================================
-   17. IMPRESSION
+   17. PRINTING
    ============================================================ */
 
 @media print {
@@ -780,5 +780,5 @@
 
 
 /* ============================================================
-   FIN — ARCHIVES PHOTOGRAPHIQUES 1920
+   END — PHOTOGRAPHIC ARCHIVES 1920
    ============================================================ */

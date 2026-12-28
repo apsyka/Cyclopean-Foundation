@@ -1,0 +1,83 @@
+/* ==========================================================
+   Interlude "La Loge Divisée": the questioning of the officers
+   Direction: the lodge's official portrait board. Upright portraits
+   in an oval mat, name engraved on a cartouche.
+   No scattered photos here: these are notables, not clues.
+   Builds on the [class^="entry-"] headings of memento.css.
+   ========================================================== */
+
+.entry-lodge {
+	margin: 0 0 4.5mm;                                 /* the opening rule does the separating */
+	break-inside: avoid;                               /* a statement is never split */
+}
+
+/* ---- The portrait: a print across the full width of the column ----
+   Upright (these are notables, not clues), framed on the face,
+   name in small capitals on the photo, like a gallery label. */
+.portrait {
+	position: relative;
+	margin: 1mm 0 3mm;
+	padding: .8mm;                                     /* thin margin: an archive portrait, not an item of evidence */
+	background-color: #ebe2cf;                         /* same silver-print white as Wycliffe */
+	border: .25pt solid rgba(120, 108, 88, .35);
+	box-shadow: 0 .3mm .7mm rgba(0, 0, 0, .2);         /* short shadow: lying flat in the file */
+}
+.portrait img {
+	display: block;
+	width: 100%;
+	height: 37mm;
+	object-fit: cover;
+	object-position: 50% 22%;                          /* keep the face */
+	filter: grayscale(100%) sepia(40%) contrast(1.04);
+}
+.portrait > span {
+	position: absolute;
+	z-index: 2;                                        /* above the filtered photo (Prince) */
+	left: 3.5mm;
+	bottom: 6.4mm;
+	font-family: "Arno Pro", serif;
+	font-size: 9pt;
+	font-variant: small-caps;
+	letter-spacing: .06em;
+	color: #f2ecdf;
+	text-shadow:
+		0 0 .6mm rgba(0, 0, 0, .9),
+		0 0 1.6mm rgba(0, 0, 0, .7);
+}
+.portrait.right-side > span { left: auto; right: 3.5mm; }
+
+/* The office held, at the top, in the corner opposite the name */
+.portrait > span.job-title {
+	top: auto;
+	bottom: 2.8mm;
+	left: 3.5mm;
+	right: auto;
+	font-size: 7.5pt;                                  /* smaller than the name */
+}
+.portrait.right-side > span.job-title { left: auto; right: 3.5mm; }
+
+/* ---- The condition: opens each statement, as FFG does ----
+   Centred, in upright type; the name in green to make it easy to spot
+   in the campaign log. */
+.entry-lodge > p.condition {                        /* "Si … , lisez sa déclaration :" */
+	margin: 0 0 2.2mm;
+	font-size: 9pt;
+	font-style: normal;
+	font-weight: bold;
+	line-height: 1.25;
+	text-align: left;
+	hyphens: none;
+	color: #1f2b29;
+}
+.entry-lodge > p.condition b.person-name { color: #2c6560; }      /* the name to look for in the campaign log */
+/* Opening marker: a short green rule, like the one under the guide's
+   headings, above each condition */
+.entry-lodge > p.condition::before {
+	content: "";
+	display: block;
+	width: 22mm;
+	margin: 0 auto 1.8mm;                              /* centred in the column */
+	border-top: .7pt solid rgba(44, 101, 96, .7);
+}
+
+/* ---- The testimony: full width, below the portrait ---- */

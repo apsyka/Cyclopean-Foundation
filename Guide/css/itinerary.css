@@ -1,0 +1,97 @@
+/* ==========================================================
+   Scenario V "Au-Delà des Terreurs Marines":
+   the three placement pages, one per itinerary.
+   Direction: a sea route drawn in ink on an old map.
+   Heading and story at the top left, map of the locations in the
+   background, from Kingsport to the last port of call. The arrows
+   go from one Zone Portuaire to the next.
+   Three variants: direct, busiest, unpredictable.
+   ========================================================== */
+
+.itinerary {
+	position: relative;
+	height: 0;                                         /* the map takes up no space: the story stays at the top */
+}
+
+/* ---- The map: the combined image of the four location groups ---- */
+.itinerary .location-map {
+	position: absolute;
+	top: 15mm;                                          /* moves the whole map up or down */
+	left: 6mm;                                         /* shifts the whole map right or left */
+	width: 160mm;                                      /* overall size */
+}
+.itinerary .location-map img {
+	display: block;
+	position: relative;                                /* the cards sit in front of the arrows */
+	width: 100%;
+	max-width: none;
+}
+
+/* ---- The names of the ports of call, above each location group ----
+   Numbered in voyage order. left and top follow the size of the map.
+   Values for moins_previsible.png; the other two pages have theirs below. */
+.itinerary .port-of-call {
+	position: absolute;
+	width: 40%;
+	text-align: center;
+}
+.itinerary .port-of-call .location {
+	margin: 0;
+	padding: 0;
+	text-align: center;
+}
+.itinerary .departure-port { left: -9.9%; top: 21.2%; }     /* Kingsport, above Central Hill */
+.itinerary .port-1         { left: 52.9%; top: -1.5%; }     /* Colón */
+.itinerary .port-2         { left: -1.1%; top: 51.8%; }     /* Suva */
+.itinerary .port-3         { left: 52.9%; top: 51.8%; }     /* Sydney */
+
+/* ---- The most direct: fitted to plus_rapide.png ----
+   Wider image than the other one: its own measurements, so that the
+   cards keep almost the same size (20.5 mm versus 21.6 mm). */
+.itinerary.direct .location-map {
+    top: 23mm;
+	left: -6mm;                                        /* the empty margin of the image */
+	width: 180.4mm;
+}
+.itinerary.direct .port-of-call { width: 28%; }
+.itinerary.direct .departure-port { left: 10.2%; top: 21.1%; }  /* Kingsport, above Central Hill */
+.itinerary.direct .port-1         { left: 63.3%; top: 5.8%; }   /* Las Palmas */
+.itinerary.direct .port-2         { left: 10.2%; top: 51.7%; }  /* Cape Town */
+.itinerary.direct .port-3         { left: 78.4%; top: 51.7%; }  /* Zanzibar */
+.itinerary.direct .route .route-line { stroke-width: 2.6; }    /* same thickness in print */
+
+/* ---- The busiest: fitted to plus_frequente.png ----
+   Port Said is on the right and Bombay on the left: the voyage runs
+   clockwise. */
+.itinerary.busiest .location-map {
+	left: 14mm;                                        /* Gibraltar does not touch the story */
+	width: 157.8mm;
+    top: 13mm;
+}
+.itinerary.busiest .departure-port { left: -11.2%; top: 21.2%; } /* Kingsport, above Central Hill */
+.itinerary.busiest .port-1         { left: 52.6%; top: -1.5%; }  /* Gibraltar */
+.itinerary.busiest .port-2         { left: 52.6%; top: 51.8%; }  /* Port Said */
+.itinerary.busiest .port-3         { left: -2.1%; top: 51.8%; }  /* Bombay */
+
+/* ---- The route: thin dotted line in sepia ink ----
+   The path is in the page, its look is here, for all three itineraries.
+   The svg attributes are only a fallback: these rules take precedence. */
+.itinerary .route {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 245mm;
+}
+.itinerary .route .route-line {
+	fill: none;
+	stroke: #8b6b4a;
+	stroke-width: 2.8;                                 /* about 1.25 px once printed */
+	stroke-dasharray: 11 8;                            /* length of the dash, then of the gap */
+}
+.itinerary .route .route-arrow { fill: #8b6b4a; }          /* same colour as the line */
+
+/* ---- The story: left column ---- */
+.itinerary-story {
+	break-inside: avoid;                               /* stays in one piece, never moves to the right column */
+}

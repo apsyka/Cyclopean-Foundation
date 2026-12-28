@@ -1,60 +1,60 @@
 /* ==========================================================
-   Interlude « Les Secrets de Wycliffe »
-   Principe : le récit garde toute la largeur de la colonne ;
-   la pièce trouvée est posée APRÈS la consigne, comme un objet
-   sur le bureau. Aucun texte ne contourne d'image.
-   S'appuie sur les règles .tirage / .souvenir de memento.css.
+   Interlude "Les Secrets de Wycliffe"
+   Principle: the story keeps the full width of the column;
+   the item found is placed AFTER the instruction, like an object
+   on the desk. No text wraps around an image.
+   Builds on the .snapshot / .memory-note rules of memento.css.
    ========================================================== */
 
-.fiche-secret { margin-bottom: 5mm; }
-.fiche-secret > h3 { width: auto; }
+.entry-secret { margin-bottom: 5mm; }
+.entry-secret > h3 { width: auto; }
 
-/* ---- La pièce : un bloc posé sous la consigne ---- */
-.fiche-secret .tirage {
+/* ---- The item: a block placed below the instruction ---- */
+.entry-secret .snapshot {
 	width: 40mm;
 	margin: 3mm 0 1mm 10mm;
 	transform: rotate(-2deg);
 }
-.fiche-secret .tirage.droite {
+.entry-secret .snapshot.right-side {
 	margin-left: auto;
 	margin-right: 10mm;
 	transform: rotate(2.5deg);
 }
-.fiche-secret .tirage img,
-.fiche-secret .tirage::before { height: 30mm; }
-.fiche-secret .tirage > .souvenir {
+.entry-secret .snapshot img,
+.entry-secret .snapshot::before { height: 30mm; }
+.entry-secret .snapshot > .memory-note {
 	height: 5mm;
 	font-size: 10pt;
 	white-space: nowrap;
 }
 
-/* ---- Secret II : deux pages de journal superposées, sans cadre ---- */
-.fiche-secret .coupure {
+/* ---- Secret II: two overlapping newspaper pages, without a frame ---- */
+.entry-secret .clipping {
 	position: relative;
 	height: 62mm;
 	margin: 3mm 0 0;
 }
-.fiche-secret .coupure img {
+.entry-secret .clipping img {
 	position: absolute;
 	top: 0;
 	width: 46mm;
 	padding: 1mm;
-	background-color: #e4dfd3;                         /* papier journal grisé */
+	background-color: #e4dfd3;                         /* greyish newsprint */
 	border: .25pt solid rgba(90, 80, 60, .45);
 	box-shadow: .3mm .7mm 1.6mm rgba(0, 0, 0, .25);
 	filter: grayscale(100%) sepia(18%) contrast(.92);
 }
-.fiche-secret .coupure img:first-child { left: 3mm; transform: rotate(-3deg); z-index: 1; }
-.fiche-secret .coupure img + img       { left: 36mm; top: 3mm; transform: rotate(3.5deg); z-index: 2; }
+.entry-secret .clipping img:first-child { left: 3mm; transform: rotate(-3deg); z-index: 1; }
+.entry-secret .clipping img + img       { left: 36mm; top: 3mm; transform: rotate(3.5deg); z-index: 2; }
 
-/* ---- Secret I : une photographie d'époque, pas un Polaroid ----
-   Tirage argentique à marge blanche fine ; la légende est écrite
-   sur la page, sous la photo, comme pour le carnet. */
-.fiche-secret .tirage.epoque {
-	width: 52mm;                                       /* même format que le journal */
-	margin: 3mm auto 3mm;                              /* centrée par défaut (Secret I) */
-	padding: 1.4mm 1.4mm 1.6mm;                        /* marge argentique fine, un peu plus large en bas */
-	background-color: #ebe2cf;                         /* blanc argentique chaud */
+/* ---- Secret I: a period photograph, not a Polaroid ----
+   Silver print with a thin white margin; the caption is written
+   on the page, below the photo, as for the notebook. */
+.entry-secret .snapshot.vintage {
+	width: 52mm;                                       /* same format as the newspaper */
+	margin: 3mm auto 3mm;                              /* centred by default (Secret I) */
+	padding: 1.4mm 1.4mm 1.6mm;                        /* thin silver-print margin, slightly wider at the bottom */
+	background-color: #ebe2cf;                         /* warm silver-print white */
 	background-image: none;
 	border: .25pt solid rgba(120, 108, 88, .35);
 	border-radius: .2mm;
@@ -63,41 +63,41 @@
 		0 .2mm .4mm rgba(0, 0, 0, .14);
 	transform: rotate(-2.5deg);
 }
-.fiche-secret .tirage.epoque::before { content: none; }
-.fiche-secret .tirage.epoque img {
+.entry-secret .snapshot.vintage::before { content: none; }
+.entry-secret .snapshot.vintage img {
 	height: 34mm;
 	filter: grayscale(100%) sepia(20%) contrast(1.08);
 }
-.fiche-secret .tirage.epoque > .souvenir {
-	position: absolute;                                /* annotée à l'encre blanche, à même la photo, */
-	left: 4mm;                                         /* comme les tirages d'archives de l'époque   */
+.entry-secret .snapshot.vintage > .memory-note {
+	position: absolute;                                /* annotated in white ink, directly on the photo, */
+	left: 4mm;                                         /* like the archive prints of the period          */
 	bottom: 3mm;
 	height: auto;
 	padding: 0;
 	background: none;
-	z-index: 2;                                        /* au-dessus de la photo (filtrée) */
+	z-index: 2;                                        /* above the (filtered) photo */
 	color: #f2ecdf;
-	text-shadow: 0 0 .7mm rgba(0, 0, 0, .75);           /* reste lisible sur une zone plus claire */
+	text-shadow: 0 0 .7mm rgba(0, 0, 0, .75);           /* stays legible on a lighter area */
 	text-align: left;
 	transform: rotate(-3deg);
 }
 
-/* ---- Secrets III et IV : même tirage d'époque, légende sur la photo ---- */
-.fiche-secret .tirage.epoque.pierre {
+/* ---- Secrets III and IV: same period print, caption on the photo ---- */
+.entry-secret .snapshot.vintage.stone {
 	width: 52mm;
 	margin-left: auto;
 	margin-right: 3mm;
 	transform: rotate(2deg);
 }
-/* La pierre est calée à gauche ; le cadre plus large se prolonge en noir
-   à droite (même noir que le fond de la photo) pour recevoir la légende. */
-.fiche-secret .tirage.epoque.pierre img {
+/* The stone is aligned left; the wider frame extends in black to the
+   right (same black as the photo's background) to hold the caption. */
+.entry-secret .snapshot.vintage.stone img {
 	height: 36mm;
 	object-fit: contain;
 	object-position: 0 50%;
 	background-color: #0d0d0d;
 }
-.fiche-secret .tirage.epoque.pierre > .souvenir {    /* sur le fond noir, à droite de la pierre */
+.entry-secret .snapshot.vintage.stone > .memory-note {    /* on the black background, to the right of the stone */
 	left: auto;
 	right: 3.5mm;
 	bottom: 4mm;
@@ -109,49 +109,49 @@
 	transform: rotate(-4deg);
 }
 
-.fiche-secret .tirage.epoque.carnet {
+.entry-secret .snapshot.vintage.notebook {
 	width: 52mm;
-	margin-top: 5mm;                                  /* une photo à 30° prend ~20 mm de haut de plus */
+	margin-top: 5mm;                                  /* a photo at 30° takes up ~20 mm more height */
 	margin-bottom: -2mm;
-	margin-left: 20mm;                                 /* coin bas gauche après le « V » du titre suivant */
+	margin-left: 20mm;                                 /* bottom left corner after the "V" of the next heading */
 	margin-right: auto;
 	transform: rotate(-10deg);
 }
-.fiche-secret .tirage.epoque.carnet img { height: 34mm; }
-.fiche-secret .tirage.epoque.carnet > .souvenir {   /* une ligne, le long du bas de la photo */
+.entry-secret .snapshot.vintage.notebook img { height: 34mm; }
+.entry-secret .snapshot.vintage.notebook > .memory-note {   /* one line, along the bottom of the photo */
 	left: 3mm;
 	bottom: 1.8mm;
 	width: auto;
 	font-size: 9pt;
 	white-space: nowrap;
-	text-shadow:                                       /* halo dense : le bas des pages est clair */
+	text-shadow:                                       /* dense halo: the bottom of the pages is light */
 		0 0 .6mm rgba(0, 0, 0, .95),
 		0 0 1.6mm rgba(0, 0, 0, .85),
 		0 0 3mm rgba(0, 0, 0, .6);
 	transform: rotate(-1.5deg);
 }
 
-/* ---- Secret III : une deuxième pierre devine derrière la première ----
-   « De petites pierres sculptées sont éparpillées » : on n'en montre
-   qu'une en détail, l'autre dépasse de quelques millimètres. */
-.fiche-secret .pile-pierres {
+/* ---- Secret III: a second stone hinted at behind the first ----
+   "De petites pierres sculptées sont éparpillées": only one is shown
+   in detail, the other sticks out by a few millimetres. */
+.entry-secret .stone-pile {
 	position: relative;
-	margin-top: 6mm;                                   /* la photo de dessous ne touche plus la consigne */
+	margin-top: 6mm;                                   /* the photo underneath no longer touches the instruction */
 }
-.fiche-secret .pile-pierres > .tirage.pierre {       /* Prince : ordre d'empilement explicite */
+.entry-secret .stone-pile > .snapshot.stone {       /* Prince: explicit stacking order */
 	position: relative;
 	z-index: 2;
 }
-.fiche-secret .tirage.epoque.dessous {
+.entry-secret .snapshot.vintage.underneath {
 	position: absolute;
 	z-index: 1;
 	top: -2.5mm;
-	right: 25mm;                                       /* dépasse d'environ 12 mm à gauche */
+	right: 25mm;                                       /* sticks out by about 12 mm on the left */
 	width: 44mm;
 	margin: 0;
 	transform: rotate(-6deg);
 }
-.fiche-secret .tirage.epoque.dessous img {
+.entry-secret .snapshot.vintage.underneath img {
 	height: 34mm;
-	object-position: 100% 35%;                         /* la pierre se place dans la partie qui dépasse */
+	object-position: 100% 35%;                         /* the stone sits in the part that sticks out */
 }

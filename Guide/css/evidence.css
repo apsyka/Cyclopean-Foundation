@@ -1,23 +1,23 @@
 /* ============================================================
-   PLANCHES D'INVESTIGATION, 1920 — Interlude « Preuves À Bord »
-   Chargé par guide.css.
+   INVESTIGATION PLATES, 1920 — Interlude "Preuves À Bord"
+   Loaded by guide.css.
 
-   I   Le bateau    : photogravure panoramique imprimée dans la page
-   II  Le manifeste : document d'archive vertical, posé, annoté
-   III Un marin     : tirage vertical sobre, à droite du récit
+   I   The ship:     panoramic photogravure printed into the page
+   II  The manifest: vertical archive document, laid down, annotated
+   III A sailor:     sober vertical print, to the right of the story
 
-   Noir argentique et ivoire pour les images ; vert pétrole réservé
-   aux titres et aux rappels ; manuscrit réservé à l'annotation.
+   Silver black and ivory for the images; petrol green reserved
+   for headings and reminders; handwriting reserved for the annotation.
    ============================================================ */
 
-.piece {
+.exhibit {
 	margin: 0 0 6mm;
 	break-inside: avoid;
 }
-.piece::after { content: ""; display: block; clear: both; }
+.exhibit::after { content: ""; display: block; clear: both; }
 
-/* ---------- Titres : petites capitales espacées + filet fin ---------- */
-.piece > h3 {
+/* ---------- Headings: spaced small capitals + thin rule ---------- */
+.exhibit > h3 {
 	overflow: hidden;
 	white-space: nowrap;
 	margin: 1.5mm 0 2mm;
@@ -31,7 +31,7 @@
 	border: none;
 	break-after: avoid;
 }
-.piece > h3::after {
+.exhibit > h3::after {
 	content: "";
 	display: inline-block;
 	width: 100%;
@@ -40,15 +40,15 @@
 	border-top: .25pt solid rgba(44, 101, 96, .5);
 }
 
-/* ---------- Rappels : double filet court, léger retrait ----------
-   La puce reste celle du guide, identique dans tous les rappels. */
-.piece > ul {
+/* ---------- Reminders: short double rule, slight indent ----------
+   The bullet stays the guide's own, identical in every reminder. */
+.exhibit > ul {
 	clear: both;
 	position: relative;
 	margin: 3.5mm 0 0 2.5mm;
 	padding-top: 2.4mm;
 }
-.piece > ul::before {
+.exhibit > ul::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -56,19 +56,19 @@
 	width: 12mm;
 	border-top: 1.2pt double rgba(44, 101, 96, .8);
 }
-.piece > ul li { text-align: left; }
+.exhibit > ul li { text-align: left; }
 
-/* ---------- Tirages : base commune ---------- */
-.tirage { position: relative; }
-.tirage img {
+/* ---------- Prints: shared base ---------- */
+.snapshot { position: relative; }
+.snapshot img {
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
 	object-fit: cover;
 	object-position: 50% 50%;
 }
-/* Légende imprimée */
-.tirage > span {
+/* Printed caption */
+.snapshot > span {
 	display: block;
 	margin-top: 1.2mm;
 	font-family: "Arno Pro";
@@ -79,40 +79,40 @@
 	text-align: center;
 	hyphens: none;
 }
-/* Recadrage si le sujet est coupé : <div class="tirage libre haut"> */
-.tirage.haut img { object-position: 50% 20%; }
-.tirage.bas img  { object-position: 50% 80%; }
+/* Cropping if the subject is cut off: <div class="snapshot freestanding crop-top"> */
+.snapshot.crop-top img    { object-position: 50% 20%; }
+.snapshot.crop-bottom img { object-position: 50% 80%; }
 
-/* ---------- Preuve I : photogravure panoramique ---------- */
-.tirage.expedition {
+/* ---------- Evidence I: panoramic photogravure ---------- */
+.snapshot.expedition {
 	margin: 0 0 3.5mm;
 	break-inside: avoid;
 }
-.tirage.expedition img {
+.snapshot.expedition img {
 	height: 29mm;
 	padding: .7mm;
 	background-color: #f1ece1;
 	border: .25pt solid rgba(42, 39, 35, .7);
 }
 
-/* ---------- Preuve II : document d'archive ---------- */
-.tirage.document {
+/* ---------- Evidence II: archive document ---------- */
+.snapshot.document {
 	float: left;
 	width: 30mm;
 	margin: .5mm 4.5mm 2.5mm 0;
 	transform: rotate(-1.2deg);
 }
-.tirage.document img {
+.snapshot.document img {
 	height: 39mm;
-	padding: 1.4mm;                              /* papier visible même sur une image sombre */
+	padding: 1.4mm;                              /* paper visible even around a dark image */
 	background-color: #ece7da;
 	border: .3pt solid rgba(40, 34, 26, .3);
-	box-shadow:                                   /* ombre de contact, pas de halo */
+	box-shadow:                                   /* contact shadow, no halo */
 		0 .2mm .4mm rgba(20, 18, 15, .32),
 		.3mm .8mm 1.6mm rgba(20, 18, 15, .14);
 }
-/* Seule annotation manuscrite */
-.tirage.document > span {
+/* The only handwritten annotation */
+.snapshot.document > span {
 	margin-top: 1.6mm;
 	font-family: "modernline", cursive;
 	font-style: normal;
@@ -121,13 +121,13 @@
 	color: #36322c;
 }
 
-/* ---------- Preuve III : tirage vertical, à droite du récit ---------- */
-.tirage.libre {
+/* ---------- Evidence III: vertical print, to the right of the story ---------- */
+.snapshot.freestanding {
 	float: right;
 	width: 33mm;
 	margin: .5mm 0 2.5mm 4.5mm;
 }
-.tirage.libre img {
+.snapshot.freestanding img {
 	height: 40mm;
 	padding: .7mm;
 	background-color: #f1ece1;

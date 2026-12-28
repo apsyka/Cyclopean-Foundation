@@ -1,15 +1,15 @@
 /* ============================================================
-   FONDATIONS CYCLOPÉENNES — feuille de style du guide
-   Point d'entrée unique, appelé depuis l'intro.
-   Ajoutez une ligne @import par nouveau fichier.
-   Les chemins sont relatifs à ce fichier.
+   FONDATIONS CYCLOPÉENNES — guide stylesheet
+   Single entry point, called from the intro.
+   Add one @import line per new file.
+   Paths are relative to this file.
    ============================================================ */
 
-@import url("polices.css");
-@import url("mise-en-page.css");
-@import url("memento.css");             /* Interlude « Preuves À Bord » */
-@import url("wycliffe.css");            /* Interlude « Les Secrets de Wycliffe » (après memento.css) */
-@import url("loge.css");              /* Interlude « La Loge Divisée » */
-@import url("communs.css");
-@import url("itineraire.css");          /* Scénario V : les trois pages d'itinéraires */
-@import url("carte-voyage.css"); 
+@import url("fonts.css");
+@import url("layout.css");
+@import url("memento.css");     /* Interlude "Preuves À Bord" */
+@import url("wycliffe.css");    /* Interlude "Les Secrets de Wycliffe" (after memento.css) */
+@import url("lodge.css");       /* Interlude "La Loge Divisée" */
+@import url("common.css");
+@import url("itinerary.css");   /* Scenario V: the three itinerary pages */
+@import url("voyage-map.css"); 
