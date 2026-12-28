@@ -10,7 +10,9 @@
 
    Les titres « Preuve I, II, III » restent visibles : les cartes
    du scénario y renvoient les joueurs.
-   Vérifié dans Prince 16.2.
+
+   Dégradés opaques, sans rgba ni transparent : Affinity perd leur
+   transparence quand il ouvre le PDF ou le convertit en CMJN.
    ============================================================ */
 
 /* Police des notes, intégrée au fichier : doit rester en première ligne */
@@ -48,8 +50,6 @@
 [class^="fiche-"] > h3::after { content: none; }
 
 
-
-
 /* ============================================================
    2. LE POLAROID : même format pour tous
    ============================================================ */
@@ -61,7 +61,7 @@
 	margin: 0;
 	padding: 2mm 2mm 0;                                /* marges fines sur trois côtés */
 	background-color: #ece6d8;                         /* blanc Polaroid jauni */
-	background-image: linear-gradient(115deg, rgba(255, 255, 248, .35), transparent 40%, rgba(110, 90, 55, .06));
+	background-image: linear-gradient(115deg, #f3efe3, #ece6d8 40%, #e4dece);
 	border: .25pt solid rgba(120, 108, 88, .45);
 	border-radius: .45mm;
 	box-shadow:
@@ -83,7 +83,8 @@
 	filter: grayscale(100%) sepia(10%) contrast(.88) brightness(1.03);
 }
 
-/* Fenêtre de la photo : épaisseur du cadre par-dessus l'image + léger reflet */
+/* Fenêtre de la photo : épaisseur du cadre par-dessus l'image.
+   Pas de reflet en dégradé ici : Affinity en fait un rectangle blanc. */
 [class^="fiche-"] .tirage::before {
 	content: "";
 	position: absolute;
@@ -96,10 +97,7 @@
 		inset 0 .45mm 1.2mm rgba(0, 0, 0, .65),
 		inset 0 0 .3mm rgba(0, 0, 0, .8),
 		0 .15mm 0 rgba(255, 255, 255, .8);
-	background: linear-gradient(135deg,
-		rgba(255, 255, 255, .14) 0%,
-		rgba(255, 255, 255, .03) 40%,
-		transparent 41%);
+	background: none;
 }
 
 /* La note, dans la marge du bas : stylo appuyé, encre noire */
@@ -186,6 +184,7 @@
 	top: -10mm;
 	transform: rotate(3deg);
 	background-color: #e9e3d4;
+	background-image: linear-gradient(115deg, #f1ede1, #e9e3d4 40%, #e2dbcb);
 }
 .fiche-reconnaissance .tirage.dos-1 .cliche img { object-position: 50% 35%; }
 
@@ -195,6 +194,7 @@
 	top: 5mm;
 	transform: rotate(20.5deg);                        /* attention : au-delà de ~8°, le coin sort de la marge */
 	background-color: #eee9dd;
+	background-image: linear-gradient(115deg, #f4f1e6, #eee9dd 40%, #e6e0d3);
 }
 
 
@@ -209,6 +209,7 @@
 	top: 3.5mm;
 	left: calc(100% + 6mm + 6mm);
 	background-color: #e8e1d0;                         /* tirage un peu plus jauni */
+	background-image: linear-gradient(115deg, #f0ecde, #e8e1d0 40%, #e1d9c7);
 	transform: rotate(4deg);
 }
 .fiche-annexe .tirage img { object-position: 60% 50%; }
@@ -229,6 +230,7 @@
 	left: 22mm;
 	top: 7mm;
 	background-color: #efebe1;                         /* papier plus blanc */
+	background-image: linear-gradient(115deg, #f5f2e9, #efebe1 40%, #e7e2d7);
 	transform: rotate(-1.2deg);
 }
 .fiche-observation .tirage.face img {
@@ -244,7 +246,7 @@
 	top: 0;
 	padding: 1.3mm 1.3mm 0;                            /* bordure plus fine qu'un Polaroid */
 	background-color: #e2d8bf;                         /* papier jauni */
-	background-image: linear-gradient(160deg, rgba(255, 250, 235, .25), rgba(120, 95, 50, .08));
+	background-image: linear-gradient(160deg, #e9e0ca, #daceb4);
 	border: .25pt solid rgba(110, 90, 55, .4);
 	border-radius: 0;
 	box-shadow:

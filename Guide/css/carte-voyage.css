@@ -28,8 +28,8 @@
 /* ---- Les calques, tous exactement superposés ---- */
 .carte-voyage .calques {
 	position: absolute;
-	top: -18mm;                                         /* monte ou descend toute la carte */
-	left: -21.3mm;                                     /* décale toute la carte */
+	top: 30mm;                                         /* monte ou descend toute la carte */
+	left: -25.3mm;                                     /* décale toute la carte */
 	width: 223.2mm;                                    /* taille de l'ensemble, ombre comprise */
 	height: 161.2mm;                                   /* largeur × 0,746 : à changer avec elle */
 	z-index: 5;                                        /* au-dessus de la page */
