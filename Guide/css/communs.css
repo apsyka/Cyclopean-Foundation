@@ -1,0 +1,114 @@
+/* ==========================================================
+   Éléments communs du guide (hors interludes)
+   Repris de l'ancienne feuille de styles :
+   - encadrés des placements de lieux (:::placement)
+   - tableau des pions Chaos (<table class="chaos-table">)
+   - liste des difficultés sur 2 colonnes (<ul class="diff">)
+   - page de journal de bord (:::journal)
+   ========================================================== */
+
+.placement {
+  border: 0.5pt solid #6f9393;          /* la teinte de tes titres */
+  border-radius: 2mm;
+  padding: 3mm 3mm 4mm 3mm;
+  margin: 0 0 5mm 0;
+  break-inside: avoid;
+}
+.placement .location {
+	margin: 0 0 3mm 0;
+}
+.placement img {
+	display: block;
+	margin: 0 auto;
+}
+
+.resolution_box .content table.chaos-table {
+  border-collapse: collapse;
+  margin: 2mm auto 3mm auto;
+  font-size: 0.9em;
+  break-inside: avoid;
+}
+.resolution_box .content table.chaos-table th,
+.resolution_box .content table.chaos-table td {
+  padding: 0.8mm 3mm;
+  text-align: center;
+  border: 0.4pt solid #6b5a4a;
+}
+.resolution_box .content table.chaos-table tr:first-child th { border-top: none; }
+.resolution_box .content table.chaos-table tr:last-child th,
+.resolution_box .content table.chaos-table tr:last-child td { border-bottom: none; }
+.resolution_box .content table.chaos-table th:first-child { border-left: none; text-align: left; }
+.resolution_box .content table.chaos-table td:last-child,
+.resolution_box .content table.chaos-table tr:first-child th:last-child { border-right: none; }
+
+/* sous-liste de difficultés sur 2 colonnes, façon FFG */
+ul.diff {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-auto-flow: column;
+	grid-template-rows: auto auto;
+	column-gap: 1em;
+}
+ul.diff > li { margin-bottom: .3em; }
+
+.journal {
+  position: relative;
+  margin: 7mm 0 4mm 0;
+  padding: 3mm 4mm 3mm 9mm;
+  background-color: #f3ead6;
+  /* lignes du cahier : une ligne tous les 5,6 mm, alignées sur le texte */
+  background-image: linear-gradient(to bottom, transparent 5.3mm, rgba(80,110,130,0.25) 5.3mm, rgba(80,110,130,0.25) 5.6mm);
+  background-size: 100% 5.6mm;
+  background-position: 0 3mm;
+  border: 0.4pt solid #b9a57f;
+  box-shadow: 0.8mm 1mm 2mm rgba(0,0,0,0.25);
+  font-style: italic;
+  line-height: 5.6mm;
+  text-align: justify;
+  break-inside: avoid;
+}
+/* marge rouge */
+.journal::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 6mm;
+  border-left: 0.4pt solid rgba(170,60,50,0.6);
+}
+/* onglet */
+.journal::after {
+  content: "Journal de bord";
+  position: absolute; top: -4.6mm; left: 6mm;
+  padding: 0.6mm 3mm;
+  background: #4a6b6b; color: #f3ead6;
+  font-style: normal; font-size: 0.72em;
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+/* pas d'espace entre paragraphes (sinon le texte décroche des lignes) : un alinéa à la place */
+.journal p { margin: 0; }
+.journal p + p { text-indent: 5mm; }
+.journal em { font-style: normal; }
+
+/* ---- Illustration sur une double page (US Letter) ----
+   Deux blocs à la suite, avec la même image :
+   <div class="spread_US left"><img src="{./guide/image.png}"></div>
+   <div class="spread_US right"><img src="{./guide/image.png}"></div>
+   L'image fait deux pages de large ; la page de droite en montre la seconde moitié. */
+.spread_US {
+	page: fullpage;
+	column-span: all;
+	position: relative;
+	height: 279.4mm;
+	/* pas d'overflow: hidden : il couperait aussi le fond perdu.
+	   La moitié qui dépasse sort de la feuille, et Prince ne l'imprime pas. */
+	break-after: page;
+}
+.spread_US img {
+	position: absolute;
+	top: -3mm;
+	width: 437.8mm;                    /* 2 × 215,9 mm + 2 × 3 mm de fond perdu */
+	height: 285.4mm;
+	max-width: none;
+	object-fit: cover;
+}
+.spread_US.left        { break-before: left; }   /* la moitié gauche tombe sur une page paire */
+.spread_US.left img    { left: -3mm; }
+.spread_US.right img   { left: -218.9mm; }       /* -(215,9 + 3) */

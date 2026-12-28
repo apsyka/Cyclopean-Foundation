@@ -1,0 +1,18 @@
+.spread_US {
+	page: fullpage;
+	column-span: all;
+	position: relative;
+	height: 279mm;
+	overflow: hidden;          /* coupe la moitié qui dépasse */
+	break-after: page;
+}
+.spread_US img {
+	position: absolute;
+	top: -3mm;
+	width: 437.8mm;            /* 2 × 215.9mm + 2 × 3mm de fond perdu */
+	height: 285.4mm;
+	max-width: none;
+	object-fit: cover;
+}
+.spread_US.left img  { left: -3mm; }
+.spread_US.right img { left: -218.9mm; } /* -(215.9 + 3) */

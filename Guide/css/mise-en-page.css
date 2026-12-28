@@ -1,0 +1,20 @@
+/* Réglages généraux : césure, titres, ajustements ponctuels */
+
+li { text-align: justify; }
+.top[src*="king"] { width: 200mm; margin-left: -10mm; }
+body { hyphens: auto; }
+body {
+  hyphenate-before: 3;
+  hyphenate-after: 4;    /* au moins 4 lettres après la coupure : plus de « dra. » ou « ble. » seuls */
+  hyphenate-lines: 2;
+}
+.quote, .quote *, .right, .right * { hyphens: none; }
+h1, h2, h3, h4 { hyphens: none; }
+ul li, ol li { hyphens: none; }
+.resolution_box li { hyphens: auto; }
+
+/* finer settings (optional) */
+
+
+
+h3.green { color: #2c6560; }

@@ -1,0 +1,9 @@
+/* Polices propres au guide. Chemins relatifs à ce fichier. */
+
+
+
+/* Écriture fine, au stylo, des souvenirs (Polaroids). Reenie Beanie, licence SIL OFL (voir guide/OFL-ReenieBeanie.txt). */
+@font-face {
+	font-family: "Reenie Beanie";
+	src: url("../NothingYouCouldDo-Regular.ttf");
+}

@@ -1,0 +1,135 @@
+/* ============================================================
+   PLANCHES D'INVESTIGATION, 1920 — Interlude « Preuves À Bord »
+   Chargé par guide.css.
+
+   I   Le bateau    : photogravure panoramique imprimée dans la page
+   II  Le manifeste : document d'archive vertical, posé, annoté
+   III Un marin     : tirage vertical sobre, à droite du récit
+
+   Noir argentique et ivoire pour les images ; vert pétrole réservé
+   aux titres et aux rappels ; manuscrit réservé à l'annotation.
+   ============================================================ */
+
+.piece {
+	margin: 0 0 6mm;
+	break-inside: avoid;
+}
+.piece::after { content: ""; display: block; clear: both; }
+
+/* ---------- Titres : petites capitales espacées + filet fin ---------- */
+.piece > h3 {
+	overflow: hidden;
+	white-space: nowrap;
+	margin: 1.5mm 0 2mm;
+	font-family: "Arno Pro";
+	font-weight: normal;
+	font-size: 7.6pt;
+	line-height: 1.4;
+	letter-spacing: 1.6pt;
+	text-transform: uppercase;
+	color: #2c6560;
+	border: none;
+	break-after: avoid;
+}
+.piece > h3::after {
+	content: "";
+	display: inline-block;
+	width: 100%;
+	margin: 0 -100% 0 2.5mm;
+	vertical-align: middle;
+	border-top: .25pt solid rgba(44, 101, 96, .5);
+}
+
+/* ---------- Rappels : double filet court, léger retrait ----------
+   La puce reste celle du guide, identique dans tous les rappels. */
+.piece > ul {
+	clear: both;
+	position: relative;
+	margin: 3.5mm 0 0 2.5mm;
+	padding-top: 2.4mm;
+}
+.piece > ul::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 12mm;
+	border-top: 1.2pt double rgba(44, 101, 96, .8);
+}
+.piece > ul li { text-align: left; }
+
+/* ---------- Tirages : base commune ---------- */
+.tirage { position: relative; }
+.tirage img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	object-fit: cover;
+	object-position: 50% 50%;
+}
+/* Légende imprimée */
+.tirage > span {
+	display: block;
+	margin-top: 1.2mm;
+	font-family: "Arno Pro";
+	font-style: italic;
+	font-size: 7.6pt;
+	line-height: 1.2;
+	color: #2b2824;
+	text-align: center;
+	hyphens: none;
+}
+/* Recadrage si le sujet est coupé : <div class="tirage libre haut"> */
+.tirage.haut img { object-position: 50% 20%; }
+.tirage.bas img  { object-position: 50% 80%; }
+
+/* ---------- Preuve I : photogravure panoramique ---------- */
+.tirage.expedition {
+	margin: 0 0 3.5mm;
+	break-inside: avoid;
+}
+.tirage.expedition img {
+	height: 29mm;
+	padding: .7mm;
+	background-color: #f1ece1;
+	border: .25pt solid rgba(42, 39, 35, .7);
+}
+
+/* ---------- Preuve II : document d'archive ---------- */
+.tirage.document {
+	float: left;
+	width: 30mm;
+	margin: .5mm 4.5mm 2.5mm 0;
+	transform: rotate(-1.2deg);
+}
+.tirage.document img {
+	height: 39mm;
+	padding: 1.4mm;                              /* papier visible même sur une image sombre */
+	background-color: #ece7da;
+	border: .3pt solid rgba(40, 34, 26, .3);
+	box-shadow:                                   /* ombre de contact, pas de halo */
+		0 .2mm .4mm rgba(20, 18, 15, .32),
+		.3mm .8mm 1.6mm rgba(20, 18, 15, .14);
+}
+/* Seule annotation manuscrite */
+.tirage.document > span {
+	margin-top: 1.6mm;
+	font-family: "modernline", cursive;
+	font-style: normal;
+	font-size: 8.5pt;
+	line-height: 1.1;
+	color: #36322c;
+}
+
+/* ---------- Preuve III : tirage vertical, à droite du récit ---------- */
+.tirage.libre {
+	float: right;
+	width: 33mm;
+	margin: .5mm 0 2.5mm 4.5mm;
+}
+.tirage.libre img {
+	height: 40mm;
+	padding: .7mm;
+	background-color: #f1ece1;
+	border: .25pt solid rgba(42, 39, 35, .7);
+}

@@ -1,0 +1,266 @@
+/* ============================================================
+   SOUVENIRS — Interlude « Preuves À Bord » (inspiration Memento)
+   Chargé par guide.css (seul fichier de preuves à importer).
+
+   Colonne de gauche : les trois récits, dans l'ordre.
+   Colonne de droite : les souvenirs, chacun en face de son récit.
+     Preuve I   : collage de trois Polaroids (bateau, timonerie, machines)
+     Preuve II  : un Polaroid (le manifeste)
+     Preuve III : deux Polaroids (le marin, le croquis de la créature)
+
+   Les titres « Preuve I, II, III » restent visibles : les cartes
+   du scénario y renvoient les joueurs.
+   Vérifié dans Prince 16.2.
+   ============================================================ */
+
+/* Police des notes, intégrée au fichier : doit rester en première ligne */
+@import url("police-souvenirs.css");
+
+
+/* ============================================================
+   1. LES RÉCITS (colonne de gauche)
+   ============================================================ */
+
+/* Même blanc entre les trois récits */
+[class^="fiche-"] {
+	position: relative;
+	margin: 0 0 10mm;
+	break-inside: avoid;
+}
+[class^="fiche-"]::after { content: ""; display: block; clear: both; }
+
+/* Titre : bien visible, c'est là que les cartes renvoient les joueurs */
+[class^="fiche-"] > h3 {
+	width: 86mm;                                       /* longueur du trait */
+	margin: 0 0 2.4mm;
+	padding: 0 0 .8mm;
+	border: none;
+	border-bottom: .5pt solid rgba(44, 101, 96, .55);
+	font-family: Teutonic;
+	font-size: 13pt;
+	font-weight: normal;
+	line-height: 1.15;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #2c6560;
+	break-after: avoid;
+}
+[class^="fiche-"] > h3::after { content: none; }
+
+
+
+
+/* ============================================================
+   2. LE POLAROID : même format pour tous
+   ============================================================ */
+
+[class^="fiche-"] .tirage {
+	position: relative;
+	box-sizing: border-box;
+	width: 48mm;
+	margin: 0;
+	padding: 2mm 2mm 0;                                /* marges fines sur trois côtés */
+	background-color: #ece6d8;                         /* blanc Polaroid jauni */
+	background-image: linear-gradient(115deg, rgba(255, 255, 248, .35), transparent 40%, rgba(110, 90, 55, .06));
+	border: .25pt solid rgba(120, 108, 88, .45);
+	border-radius: .45mm;
+	box-shadow:
+		0 1.1mm 2.4mm rgba(0, 0, 0, .28),                 /* ombre portée */
+		0 .35mm .9mm rgba(0, 0, 0, .18),                  /* contact */
+		inset 0 0 3.5mm rgba(0, 0, 0, .04),               /* volume du carton */
+		inset 0 .15mm .15mm rgba(255, 255, 255, .9);      /* arête claire */
+	break-inside: avoid;
+}
+[class^="fiche-"] .tirage img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 38mm;
+	margin: 0;
+	padding: 0;
+	border: none;
+	object-fit: cover;
+	filter: grayscale(100%) sepia(10%) contrast(.88) brightness(1.03);
+}
+
+/* Fenêtre de la photo : épaisseur du cadre par-dessus l'image + léger reflet */
+[class^="fiche-"] .tirage::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 2mm;
+	left: 2mm;
+	right: 2mm;
+	height: 38mm;                                      /* = hauteur des images */
+	box-shadow:
+		inset 0 .45mm 1.2mm rgba(0, 0, 0, .65),
+		inset 0 0 .3mm rgba(0, 0, 0, .8),
+		0 .15mm 0 rgba(255, 255, 255, .8);
+	background: linear-gradient(135deg,
+		rgba(255, 255, 255, .14) 0%,
+		rgba(255, 255, 255, .03) 40%,
+		transparent 41%);
+}
+
+/* La note, dans la marge du bas : stylo appuyé, encre noire */
+[class^="fiche-"] .tirage > .souvenir {
+	display: block;
+	box-sizing: content-box;
+	height: 7mm;                                       /* une étiquette courte, même hauteur sur tous les tirages */
+	padding: 1.8mm 2mm 2.2mm;
+	font-family: "Souvenir manuscrit", "Arno Pro";     /* jamais de Comic Sans en secours */
+	font-size: 11pt;
+	font-weight: bold;                                 /* gras simulé par Prince */
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: center;
+	color: #24221e;
+	hyphens: none;
+}
+[class^="fiche-"] .tirage > .souvenir::before { content: none; }
+
+/* Recadrage ponctuel : <div class="tirage haut"> ou « bas » */
+[class^="fiche-"] .tirage.haut img { object-position: 50% 20%; }
+[class^="fiche-"] .tirage.bas img  { object-position: 50% 80%; }
+
+
+/* ============================================================
+   3. LES COLLAGES (Preuves I et III)
+   ============================================================ */
+
+.collage {
+	position: absolute;
+	left: calc(100% + 6mm);                            /* dans la colonne de droite */
+	width: 100%;
+	margin: 0;
+	break-inside: avoid;
+}
+.collage .tirage { position: absolute; margin: 0; }
+.collage .cliche {                                   /* fenêtre de l'image */
+	height: 38mm;
+	overflow: hidden;
+}
+.collage .cliche img { height: 100%; object-fit: cover; }
+
+/* Le tirage de devant : ombre plus marquée, toujours au-dessus */
+.collage .tirage.face {
+	z-index: 3;
+	box-shadow:
+		0 1.4mm 2.8mm rgba(0, 0, 0, .32),
+		0 .4mm 1mm rgba(0, 0, 0, .2),
+		inset 0 0 3.5mm rgba(0, 0, 0, .04),
+		inset 0 .15mm .15mm rgba(255, 255, 255, .9);
+}
+.collage .tirage.dos-1 { z-index: 1; }
+.collage .tirage.dos-2 { z-index: 2; }
+.collage .tirage.dos-1 > .souvenir,
+.collage .tirage.dos-2 > .souvenir { font-size: 10pt; }
+
+
+/* ============================================================
+   4. PREUVE I — le bateau, la timonerie, les machines
+   ============================================================ */
+
+.fiche-reconnaissance .collage {
+	top: -8mm;                                         /* commence un peu au-dessus du titre */
+	height: 59mm;
+}
+
+/* Devant : le bateau */
+.fiche-reconnaissance .tirage.face {
+	left: 0;
+	top: 3mm;
+	transform: rotate(-2deg);
+}
+.fiche-reconnaissance .tirage.face img {
+	object-position: 50% 43%;
+	filter: grayscale(100%) sepia(12%) contrast(.82) brightness(1.04);
+}
+.fiche-reconnaissance .tirage.face > .souvenir { transform: rotate(-1.5deg); }
+
+/* Derrière, en haut : la timonerie */
+.fiche-reconnaissance .tirage.dos-1 {
+	left: 12mm;
+	top: -10mm;
+	transform: rotate(3deg);
+	background-color: #e9e3d4;
+}
+.fiche-reconnaissance .tirage.dos-1 .cliche img { object-position: 50% 35%; }
+
+/* Derrière, à droite : les machines */
+.fiche-reconnaissance .tirage.dos-2 {
+	left: 32mm;
+	top: 5mm;
+	transform: rotate(20.5deg);                        /* attention : au-delà de ~8°, le coin sort de la marge */
+	background-color: #eee9dd;
+}
+
+
+/* ============================================================
+   5. PREUVE II — le manifeste
+   ============================================================ */
+
+/* Calé à la main en face du titre. À réajuster si un récit change de longueur. */
+.fiche-annexe .tirage {
+	position: absolute;
+	z-index: 2;
+	top: 3.5mm;
+	left: calc(100% + 6mm + 6mm);
+	background-color: #e8e1d0;                         /* tirage un peu plus jauni */
+	transform: rotate(4deg);
+}
+.fiche-annexe .tirage img { object-position: 60% 50%; }
+.fiche-annexe .tirage > .souvenir { transform: rotate(1.2deg); }
+
+
+/* ============================================================
+   6. PREUVE III — le marin, et le croquis de la créature dessous
+   ============================================================ */
+
+.fiche-observation .collage {
+	top: 2mm;                                          /* un peu d'air sous le manifeste */
+	height: 64mm;
+}
+
+/* Devant : le marin (décalé à droite pour dégager le croquis) */
+.fiche-observation .tirage.face {
+	left: 22mm;
+	top: 7mm;
+	background-color: #efebe1;                         /* papier plus blanc */
+	transform: rotate(-1.2deg);
+}
+.fiche-observation .tirage.face img {
+	object-position: 50% 35%;
+	filter: grayscale(100%) sepia(5%) contrast(.95);
+}
+.fiche-observation .tirage.face > .souvenir { transform: rotate(-.8deg); }
+
+/* Derrière, à gauche : le croquis, comme une feuille d'observation
+   glissée sous la photo — papier jauni, bord fin, pas d'effet de cadre photo */
+.fiche-observation .tirage.dos-1 {
+	left: 0;
+	top: 0;
+	padding: 1.3mm 1.3mm 0;                            /* bordure plus fine qu'un Polaroid */
+	background-color: #e2d8bf;                         /* papier jauni */
+	background-image: linear-gradient(160deg, rgba(255, 250, 235, .25), rgba(120, 95, 50, .08));
+	border: .25pt solid rgba(110, 90, 55, .4);
+	border-radius: 0;
+	box-shadow:
+		0 .5mm 1.2mm rgba(0, 0, 0, .25),
+		0 .15mm .4mm rgba(0, 0, 0, .15);
+	transform: rotate(-3.5deg);                        /* inclinaison discrète */
+}
+.fiche-observation .tirage.dos-1::before { content: none; }
+.fiche-observation .tirage.dos-1 img {
+	height: 39mm;
+	object-position: 30% 0;                            /* la tête et le buste de la créature */
+	filter: grayscale(100%) sepia(22%) contrast(.95);
+}
+.fiche-observation .tirage.dos-1 > .souvenir {
+	width: 17mm;                                       /* la note tient dans la partie visible, à gauche du marin */
+	padding: 1.4mm 1mm 2mm 1.2mm;
+	font-size: 8pt;
+	transform: rotate(-1.5deg);
+}

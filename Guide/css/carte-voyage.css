@@ -1,0 +1,53 @@
+/* ==========================================================
+   Scénario V « Au-Delà des Terreurs Marines » :
+   la carte du voyage, en haut de la page 20.
+   Direction : le planisphère de 1876 des investigateurs, jeté en
+   travers du livre ouvert et annoté à la plume.
+   Rien n'est peint sur la carte : elle, les trois routes, les croix,
+   les noms et la légende sont dix images transparentes de même
+   taille, empilées. Pour masquer un calque, retirer sa ligne dans la page.
+   ========================================================== */
+
+/* ---- La place réservée en haut de la page ---- */
+.carte-voyage {
+	position: relative;
+	column-span: all;                                  /* sur les deux colonnes */
+	height: 166mm;                                     /* « Stop ! » commence dessous : monte ou descend l'encadré */
+}
+
+/* ---- L'illustration du bateau, derrière toute la page ---- */
+.carte-voyage .bateau img {
+	position: absolute;
+	top: -2mm;
+	left: -7mm;
+	width: 190mm;
+	max-width: none;
+	z-index: -1;
+}
+
+/* ---- Les calques, tous exactement superposés ---- */
+.carte-voyage .calques {
+	position: absolute;
+	top: -18mm;                                         /* monte ou descend toute la carte */
+	left: -21.3mm;                                     /* décale toute la carte */
+	width: 223.2mm;                                    /* taille de l'ensemble, ombre comprise */
+	height: 161.2mm;                                   /* largeur × 0,746 : à changer avec elle */
+	z-index: 5;                                        /* au-dessus de la page */
+	transform: rotate(-4.5deg);                        /* le côté droit remonte */
+	transform-origin: 50% 50%;
+}
+.carte-voyage .calques img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+
+/* ---- L'encadré « Stop ! », centré sous la carte ---- */
+.stop-voyage {
+	column-span: all;
+	width: 83mm;                                       /* la largeur d'une colonne */
+	margin: 0 auto;
+}

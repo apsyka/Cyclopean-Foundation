@@ -1,0 +1,83 @@
+/* ==========================================================
+   Interlude « La Loge Divisée » : l'interrogatoire des officiers
+   Direction : le tableau officiel de la loge. Portraits droits
+   dans un passe-partout ovale, nom gravé sur un cartouche.
+   Pas de photo jetée ici : ce sont des notables, pas des indices.
+   S'appuie sur les titres [class^="fiche-"] de memento.css.
+   ========================================================== */
+
+.fiche-loge {
+	margin: 0 0 4.5mm;                                 /* le filet d'ouverture fait la séparation */
+	break-inside: avoid;                               /* une déclaration ne se coupe jamais */
+}
+
+/* ---- Le portrait : un tirage sur toute la largeur de la colonne ----
+   Droit (ce sont des notables, pas des indices), cadré sur le visage,
+   nom en petites capitales sur la photo, comme un cartel de galerie. */
+.portrait {
+	position: relative;
+	margin: 1mm 0 3mm;
+	padding: .8mm;                                     /* marge fine : un portrait d'archive, pas une pièce à conviction */
+	background-color: #ebe2cf;                         /* même blanc argentique que Wycliffe */
+	border: .25pt solid rgba(120, 108, 88, .35);
+	box-shadow: 0 .3mm .7mm rgba(0, 0, 0, .2);         /* ombre courte : à plat dans le dossier */
+}
+.portrait img {
+	display: block;
+	width: 100%;
+	height: 37mm;
+	object-fit: cover;
+	object-position: 50% 22%;                          /* garder le visage */
+	filter: grayscale(100%) sepia(40%) contrast(1.04);
+}
+.portrait > span {
+	position: absolute;
+	z-index: 2;                                        /* au-dessus de la photo filtrée (Prince) */
+	left: 3.5mm;
+	bottom: 6.4mm;
+	font-family: "Arno Pro", serif;
+	font-size: 9pt;
+	font-variant: small-caps;
+	letter-spacing: .06em;
+	color: #f2ecdf;
+	text-shadow:
+		0 0 .6mm rgba(0, 0, 0, .9),
+		0 0 1.6mm rgba(0, 0, 0, .7);
+}
+.portrait.droite > span { left: auto; right: 3.5mm; }
+
+/* La fonction, en haut, dans le coin opposé au nom */
+.portrait > span.fonction {
+	top: auto;
+	bottom: 2.8mm;
+	left: 3.5mm;
+	right: auto;
+	font-size: 7.5pt;                                  /* plus petite que le nom */
+}
+.portrait.droite > span.fonction { left: auto; right: 3.5mm; }
+
+/* ---- La condition : ouvre chaque déclaration, comme chez FFG ----
+   Centrée, en caractères droits ; le nom en vert pour le repérer
+   dans le carnet de campagne. */
+.fiche-loge > p.condition {                        /* « Si … , lisez sa déclaration : » */
+	margin: 0 0 2.2mm;
+	font-size: 9pt;
+	font-style: normal;
+	font-weight: bold;
+	line-height: 1.25;
+	text-align: left;
+	hyphens: none;
+	color: #1f2b29;
+}
+.fiche-loge > p.condition b.nom { color: #2c6560; }      /* le nom à chercher dans le carnet */
+/* Repère d'ouverture : un court filet vert, comme celui des titres
+   du guide, au-dessus de chaque condition */
+.fiche-loge > p.condition::before {
+	content: "";
+	display: block;
+	width: 22mm;
+	margin: 0 auto 1.8mm;                              /* centré dans la colonne */
+	border-top: .7pt solid rgba(44, 101, 96, .7);
+}
+
+/* ---- La déposition : toute la largeur, sous le portrait ---- */
