@@ -1700,6 +1700,21 @@
                 "traits": "Salle des Ventes."
             }
         },
+        "5c17dd66-84e5-44e2-ad8d-a71228d4d754": {
+            "name": "Fondations Cyclopéennes",
+            "amount": 1,
+            "project_number": "999",
+            "front": {
+                "name": "Fondations Cyclopéennes",
+                "encounter_icon": "./guide/the_beard_HD.png",
+                "text": "<i>Chers amis,\n\nQuand les étoiles sont propices, des événements impossibles se produisent. Sans le dévouement de bien des âmes, cette campagne n'aurait jamais vu le jour. Qu'elles en soient ici remerciées, du fond du cœur et des abysses.<i>\n\n<b>À The Beard</b>, <i>qui, le premier, eut l'audace de conter cette histoire surgie des profondeurs.</i>\n<b>À Tokeeto et Christopher Jennings</b>, <i>créateurs de Shoggoth et de Strange Eons, sans lesquels ces cartes n'auraient jamais franchi le seuil de notre réalité.</i>\n<b>À Franck2655 et Renaud Flavigny</b>, <i>qui traduisirent ces pages sans y perdre tout à fait la raison.</i>\n<b>À la communauté</b>, <i>et à tous ceux qui ont apporté leur pierre à cet édifice cyclopéen.</i>\n<b>À vous tous</b>, <i>qui avez attendu avec la patience des Grands Anciens, tapis au-delà des étoiles.\n\nBon voyage.</i>\n \n\n<right><size 80><font \"./fonts/modernline bold.otf\">Apsyka</font>\n",
+                "text_font": {
+                    "font": "regular",
+                    "size": 54
+                }
+            },
+            "encounter_number": "999"
+        },
         "5c36d92d-d656-4afa-946d-f2366c62f065": {
             "name": "Antichambre Privée",
             "front": {

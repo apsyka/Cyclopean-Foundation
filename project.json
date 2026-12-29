@@ -9129,6 +9129,49 @@
             },
             "encounter_number": "5-6",
             "encounter_set": "0a678702-d627-4897-acb9-566b01a3c4f4"
+        },
+        {
+            "name": "Cyclopean Foundations",
+            "id": "5c17dd66-84e5-44e2-ad8d-a71228d4d754",
+            "amount": 0,
+            "project_number": "0",
+            "front": {
+                "collection_icon": " ",
+                "collection_number": " ",
+                "collection_total": " ",
+                "text": "<i>Dear friends,\n\nWhen the stars are right, impossible things come to pass. Without the dedication of many souls, this campaign would never have seen the light of day. May they be thanked, from the bottom of our hearts and the depths of the abyss.</i>\n\n<b>To The Beard</b>, <i>who first dared to tell this tale that rose from the depths.</i>\n\n<b>To Tokeeto and Christopher Jennings</b>, <i>creators of Shoggoth and Strange Eons, without whom these cards would never have crossed the threshold into our reality.</i>\n\n<b>To the community</b>, <i>and to all those who helped build this cyclopean edifice.</i>\n\n<b>To all of you</b>, <i>who have waited with the patience of the Great Old Ones, lurking beyond the stars.</i>\n\n<i>Safe travels.</i>\n \n",
+                "type": "story"
+            },
+            "back": {
+                "name": " ",
+                "copyright": " ",
+                "collection_icon": " ",
+                "collection_number": " ",
+                "collection_total": " ",
+                "encounter_icon": " ",
+                "label": " ",
+                "template": "./images/intro_card.png",
+                "template_bleed": true,
+                "type": "scenario"
+            },
+            "encounter_number": "0",
+            "encounter_set": "e8cfbf98-8d34-4b08-aab1-59fe97b54f66",
+            "enumerated": "manual"
+        },
+        {
+            "name": "Blank",
+            "id": "813fc891-693f-4a56-a45a-24dd6544a98d",
+            "amount": 1,
+            "project_number": "0",
+            "front": {
+                "type": "scenario"
+            },
+            "back": {
+                "type": "scenario"
+            },
+            "encounter_number": "0",
+            "encounter_set": "e8cfbf98-8d34-4b08-aab1-59fe97b54f66",
+            "enumerated": "manual"
         }
     ],
     "encounter_sets": [
@@ -9327,6 +9370,16 @@
             "id": "dbdf476d-a35c-466e-9dd6-1f10e35e8fc7",
             "icon": "./images/Grand Compass.png",
             "card_amount": 1
+        },
+        {
+            "name": "Print",
+            "id": "e8cfbf98-8d34-4b08-aab1-59fe97b54f66",
+            "icon": "./guide/the_beard_HD.png",
+            "meta": {
+                "tts": {}
+            },
+            "cards": [],
+            "order": 999
         },
         {
             "name": "Tectonic Upheaval",
